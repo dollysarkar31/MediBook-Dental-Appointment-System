@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediBook | Login & Sign Up</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f8ef;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    overflow-x: hidden;
+    color: #183b35;
+}
+
+.background-star {
+    position: fixed;
+    color: #d4a94d;
+    animation: twinkle 2s infinite alternate;
+    pointer-events: none;
+}
+
+.star1 { top: 12%; left: 12%; font-size: 25px; }
+.star2 { top: 22%; right: 13%; font-size: 18px; animation-delay: .5s; }
+.star3 { bottom: 17%; left: 17%; font-size: 20px; animation-delay: 1s; }
+.star4 { bottom: 12%; right: 14%; font-size: 28px; animation-delay: .7s; }
+
+@keyframes twinkle {
+    from { opacity: .3; transform: scale(.8) rotate(0deg); }
+    to { opacity: 1; transform: scale(1.2) rotate(25deg); }
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 950px;
+    min-height: 580px;
+    background: white;
+    border-radius: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(24, 59, 53, .12);
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.left-panel {
+    background: #dff1e8;
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #176b58;
+}
+
+.logo span { color: #d4a94d; }
+
+.welcome {
+    position: relative;
+    z-index: 2;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    color: #61776e;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.tooth {
+    font-size: 125px;
+    text-align: center;
+    margin: 10px 0;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 12px 10px rgba(23, 107, 88, .12));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.left-bottom {
+    color: #618076;
+    font-size: 12px;
+}
+
+.right-panel {
+    padding: 55px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tabs {
+    display: flex;
+    background: #f1f6f2;
+    padding: 5px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    color: #71847b;
+    transition: .3s;
+}
+
+.tab.active {
+    background: #176b58;
+    color: white;
+    box-shadow: 0 4px 12px rgba(23, 107, 88, .2);
+}
+
+.form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #8a9991;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce7df;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .3s;
+}
+
+.form-group input:focus {
+    border-color: #176b58;
+    box-shadow: 0 0 0 3px rgba(23, 107, 88, .08);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #176b58;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: #105342;
+    transform: translateY(-2px);
+}
+
+.back-home {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.back-home a {
+    color: #176b58;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#registerForm { display: none; }
+
+.message {
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+@media(max-width: 700px) {
+    .auth-card {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .left-panel {
+        min-height: 260px;
+        padding: 25px;
+    }
+
+    .welcome h1 { font-size: 29px; }
+    .tooth { font-size: 75px; margin: 0; }
+    .left-bottom { display: none; }
+
+    .right-panel { padding: 35px 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-star star1">✦</div>
+<div class="background-star star2">✧</div>
+<div class="background-star star3">✦</div>
+<div class="background-star star4">✧</div>
+
+<div class="auth-card">
+
+    <div class="left-panel">
+        <div class="logo">Medi<span>Book.</span></div>
+
+        <div class="welcome">
+            <h1>Your Smile<br>Journey Starts Here!</h1>
+            <p>Healthy teeth, happy smiles. Book your dental appointment with ease and take the first step towards better oral health.</p>
+            <div class="tooth">🦷</div>
+        </div>
+
+        <div class="left-bottom">
+            ✨ Your smile is our priority.
+        </div>
+    </div>
+
+    <div class="right-panel">
+
+        <h2 class="form-title" id="heading">Welcome Back!</h2>
+        <p class="subtitle" id="description">Login to continue your smile journey.</p>
+
+        <div class="tabs">
+            <button class="tab active" id="loginTab" onclick="showLogin()">Login</button>
+            <button class="tab" id="registerTab" onclick="showRegister()">Sign Up</button>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+
+            <button class="submit-btn" type="submit">Login to MediBook →</button>
+        </form>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="registerName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="registerEmail" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="registerPhone" placeholder="Enter your phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="registerPassword" placeholder="Create a password" minlength="6" required>
+            </div>
+
+            <button class="submit-btn" type="submit">Create My Account →</button>
+        </form>
+
+        <p class="message" id="message"></p>
+
+        <div class="back-home">
+            <a href="index.html">← Back to Home</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const heading = document.getElementById("heading");
+const description = document.getElementById("description");
+const message = document.getElementById("message");
+
+function showLogin() {
+    loginForm.style.display = "block";
+    registerForm.style.display = "none";
+    heading.textContent = "Welcome Back!";
+    description.textContent = "Login to continue your smile journey.";
+    document.getElementById("loginTab").classList.add("active");
+    document.getElementById("registerTab").classList.remove("active");
+    message.textContent = "";
+}
+
+function showRegister() {
+    loginForm.style.display = "none";
+    registerForm.style.display = "block";
+    heading.textContent = "Create Account";
+    description.textContent = "Join MediBook and care for your smile.";
+    document.getElementById("registerTab").classList.add("active");
+    document.getElementById("loginTab").classList.remove("active");
+    message.textContent = "";
+}
+
+registerForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const patient = {
+        name: document.getElementById("registerName").value.trim(),
+        email: document.getElementById("registerEmail").value.trim(),
+        phone: document.getElementById("registerPhone").value.trim(),
+        password: document.getElementById("registerPassword").value
+    };
+
+    try {
+        const response = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(patient)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || data.error || "Registration failed.");
+        }
+
+        message.style.color = "#176b58";
+        message.textContent = "Account created successfully! Please login.";
+        registerForm.reset();
+        showLogin();
+
+    } catch (error) {
+        message.style.color = "#c0392b";
+        message.textContent = error.message || "Unable to connect to server.";
+    }
+});
+
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const credentials = {
+        email: document.getElementById("loginEmail").value.trim(),
+        password: document.getElementById("loginPassword").value
+    };
+
+    try {
+        const response = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(credentials)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || data.error || "Login failed.");
+        }
+
+        if (data.token) {
+            localStorage.setItem("medibookToken", data.token);
+        }
+
+        message.style.color = "#176b58";
+        message.textContent = "Login successful!";
+
+    } catch (error) {
+        message.style.color = "#c0392b";
+        message.textContent = error.message || "Unable to connect to server.";
+    }
+});
+</script>
+
+</body>
+</html>

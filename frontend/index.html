@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediBook | Your Smile, Our Priority</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #fffaf2;
+  --mint: #dff2e9;
+  --green: #b8dfce;
+  --teal: #286c61;
+  --dark: #193e39;
+  --gold: #d6ad69;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+nav {
+  height:85px;
+  padding:0 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(255,250,242,.95);
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid #e8eee7;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:bold;
+  color:var(--teal);
+}
+
+.logo span { color:var(--gold); }
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:32px;
+}
+
+.nav-links a {
+  color:var(--dark);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+}
+
+.nav-links a:hover { color:var(--gold); }
+
+.nav-btn, .primary-btn {
+  background:var(--teal);
+  color:white!important;
+  padding:13px 24px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:700;
+  transition:.3s;
+  display:inline-block;
+}
+
+.nav-btn:hover, .primary-btn:hover {
+  background:var(--dark);
+  transform:translateY(-3px);
+}
+
+.hero {
+  min-height:650px;
+  padding:75px 9%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,#fffaf2 45%,#e5f4eb);
+}
+
+.hero-content { max-width:560px; z-index:2; }
+
+.eyebrow {
+  color:var(--teal);
+  font-weight:700;
+  letter-spacing:3px;
+  font-size:12px;
+  margin-bottom:22px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(43px,6vw,72px);
+  line-height:1.12;
+  margin-bottom:24px;
+}
+
+.hero h1 span { color:var(--teal); }
+
+.hero-content p {
+  color:#647b73;
+  line-height:1.9;
+  max-width:460px;
+  margin-bottom:32px;
+  font-size:16px;
+}
+
+.hero-decoration {
+  width:390px;
+  height:390px;
+  border-radius:50%;
+  background:#d6eee2;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-shrink:0;
+  box-shadow:0 20px 70px #286c611a;
+}
+
+.hero-tooth {
+  font-size:180px;
+  animation:float 4s ease-in-out infinite;
+  filter:drop-shadow(0 15px 12px #286c6120);
+  z-index:2;
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0) rotate(-5deg); }
+  50% { transform:translateY(-22px) rotate(5deg); }
+}
+
+.star {
+  position:absolute;
+  color:var(--gold);
+  animation:twinkle 2s ease-in-out infinite;
+}
+
+.star-one { top:30px; left:55px; font-size:30px; }
+.star-two { top:90px; right:30px; font-size:23px; animation-delay:.5s; }
+.star-three { bottom:45px; left:40px; font-size:27px; animation-delay:1s; }
+.star-four { bottom:80px; right:45px; font-size:34px; animation-delay:.7s; }
+.star-five { top:160px; left:5px; font-size:18px; animation-delay:1.2s; }
+.star-six { top:10px; right:100px; font-size:19px; animation-delay:.3s; }
+.star-seven { bottom:10px; right:150px; font-size:20px; animation-delay:.8s; }
+.star-eight { top:190px; right:5px; font-size:18px; animation-delay:1.5s; }
+
+@keyframes twinkle {
+  0%,100% { opacity:.3; transform:scale(.7) rotate(0deg); }
+  50% { opacity:1; transform:scale(1.3) rotate(35deg); }
+}
+
+.marquee {
+  background:var(--teal);
+  color:white;
+  padding:15px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+.marquee-track {
+  display:inline-flex;
+  gap:40px;
+  animation:move 24s linear infinite;
+}
+
+.marquee-track span {
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+}
+
+.marquee.reverse { background:#dcefe4; color:var(--teal); }
+
+.marquee.reverse .marquee-track {
+  animation:moveReverse 27s linear infinite;
+}
+
+@keyframes move {
+  from { transform:translateX(0); }
+  to { transform:translateX(-50%); }
+}
+
+@keyframes moveReverse {
+  from { transform:translateX(-50%); }
+  to { transform:translateX(0); }
+}
+
+.section {
+  padding:90px 9%;
+}
+
+.section-heading { text-align:center; margin-bottom:50px; }
+
+.section-heading small {
+  color:var(--teal);
+  letter-spacing:3px;
+  font-weight:700;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  margin-top:12px;
+}
+
+.section-heading p {
+  color:#71857d;
+  margin-top:12px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.card {
+  background:white;
+  border-radius:20px;
+  padding:30px 25px;
+  box-shadow:0 10px 35px #244e3910;
+  border:1px solid #e9eee7;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-9px);
+  box-shadow:0 18px 40px #244e3920;
+}
+
+.card-icon {
+  width:65px;
+  height:65px;
+  background:var(--mint);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:18px;
+  font-size:30px;
+  margin-bottom:22px;
+}
+
+.card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  margin-bottom:12px;
+}
+
+.card p {
+  color:#77877f;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.dentist-section { background:#eaf5ed; }
+
+.dentist-card { text-align:center; }
+
+.doctor-icon {
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  background:#dff2e9;
+  margin:0 auto 20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:48px;
+}
+
+.tag {
+  display:inline-block;
+  padding:7px 14px;
+  background:#e4f3eb;
+  color:var(--teal);
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+  margin-top:15px;
+}
+
+.appointment {
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  border-radius:30px;
+  padding:65px 25px;
+}
+
+.appointment h2 {
+  font-family:'Playfair Display',serif;
+  font-size:40px;
+  margin-bottom:15px;
+}
+
+.appointment p {
+  color:#d0e3d9;
+  margin-bottom:28px;
+  line-height:1.8;
+}
+
+.appointment .primary-btn {
+  background:#e1c18b;
+  color:var(--dark)!important;
+}
+
+footer {
+  padding:35px 9%;
+  text-align:center;
+  color:#71857d;
+  font-size:13px;
+}
+
+footer strong { color:var(--teal); }
+
+.empty-message {
+  grid-column:1/-1;
+  text-align:center;
+  color:#71857d;
+  padding:25px;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:800px) {
+  nav { padding:0 5%; }
+  .nav-links { gap:12px; }
+  .nav-links a { font-size:12px; }
+  .nav-btn { padding:10px 14px; }
+  .hero {
+    flex-direction:column;
+    text-align:center;
+    padding:65px 6%;
+  }
+  .hero-content p { margin-left:auto; margin-right:auto; }
+  .hero-decoration { width:290px; height:290px; }
+  .hero-tooth { font-size:140px; }
+  .section { padding:65px 6%; }
+}
+
+@media(max-width:480px) {
+  .nav-links a:not(.nav-btn) { display:none; }
+  .section-heading h2 { font-size:32px; }
+  .appointment h2 { font-size:31px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Medi<span>Book.</span></div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#dentists">Dentists</a>
+    <a href="#about">About</a>
+    <a href="auth.html" class="nav-btn">Login / Sign Up</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO MEDIBOOK</div>
+    <h1>Your Smile,<br>Our <span>Priority.</span></h1>
+    <p>
+      A healthier smile starts here. Discover comfortable dental care,
+      experienced dentists and easy appointment management — all in one place.
+    </p>
+    <a href="#appointment" class="primary-btn">Book Your Visit →</a>
+  </div>
+
+  <div class="hero-decoration">
+    <div class="hero-tooth">🦷</div>
+    <span class="star star-one">✦</span>
+    <span class="star star-two">✧</span>
+    <span class="star star-three">✦</span>
+    <span class="star star-four">✧</span>
+    <span class="star star-five">✦</span>
+    <span class="star star-six">✧</span>
+    <span class="star star-seven">✦</span>
+    <span class="star star-eight">✧</span>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>✦ Healthy Teeth, Happy Life</span><span>✦ Your Smile Matters</span>
+    <span>✦ Gentle Dental Care</span><span>✦ Book Your Appointment</span>
+    <span>✦ Healthy Teeth, Happy Life</span><span>✦ Your Smile Matters</span>
+    <span>✦ Gentle Dental Care</span><span>✦ Book Your Appointment</span>
+  </div>
+</div>
+
+<div class="marquee reverse">
+  <div class="marquee-track">
+    <span>✧ Smile Brighter Every Day</span><span>✧ Caring For Your Smile</span>
+    <span>✧ Modern Dental Experience</span><span>✧ Your Journey To Healthy Teeth</span>
+    <span>✧ Smile Brighter Every Day</span><span>✧ Caring For Your Smile</span>
+    <span>✧ Modern Dental Experience</span><span>✧ Your Journey To Healthy Teeth</span>
+  </div>
+</div>
+
+<section class="section reveal" id="services">
+  <div class="section-heading">
+    <small>WHAT WE OFFER</small>
+    <h2>Our Dental Services</h2>
+    <p>Complete care for your beautiful and healthy smile.</p>
+  </div>
+  <div class="cards" id="serviceCards">
+    <div class="empty-message">Loading dental services...</div>
+  </div>
+</section>
+
+<section class="section dentist-section reveal" id="dentists">
+  <div class="section-heading">
+    <small>MEET OUR EXPERTS</small>
+    <h2>Our Dentists</h2>
+    <p>Meet the professionals who care about your smile.</p>
+  </div>
+  <div class="cards" id="dentistCards">
+    <div class="empty-message">Loading our dentists...</div>
+  </div>
+</section>
+
+<section class="section reveal" id="about">
+  <div class="section-heading">
+    <small>ABOUT MEDIBOOK</small>
+    <h2>Care That Makes You Smile</h2>
+    <p>
+      MediBook makes your dental appointment experience simple and convenient.
+      Explore dental services, discover dentists and manage your visits in one place.
+    </p>
+  </div>
+</section>
+
+<section class="section reveal" id="appointment">
+  <div class="appointment">
+    <h2>Ready For A Brighter Smile?</h2>
+    <p>Your smile deserves the best care. Start your dental journey with MediBook.</p>
+    <a href="auth.html" class="primary-btn">Get Started →</a>
+  </div>
+</section>
+
+<footer>
+  <strong>MediBook.</strong> &nbsp; Made with care for healthier smiles. 🦷
+  <p style="margin-top:10px;">© 2026 MediBook. All rights reserved.</p>
+</footer>
+
+<script>
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function getList(data) {
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data.data)) return data.data;
+  if (Array.isArray(data.services)) return data.services;
+  if (Array.isArray(data.dentists)) return data.dentists;
+  return [];
+}
+
+async function loadServices() {
+  const container = document.getElementById('serviceCards');
+
+  try {
+    const response = await fetch('/api/services');
+    if (!response.ok) throw new Error('Unable to load services');
+
+    const data = await response.json();
+    const services = getList(data);
+
+    if (!services.length) {
+      container.innerHTML = '<div class="empty-message">No services available right now.</div>';
+      return;
+    }
+
+    container.innerHTML = services.map((service, index) => `
+      <article class="card">
+        <div class="card-icon">${['🦷','✨','😁','🪥','💎','🌿'][index % 6]}</div>
+        <h3>${escapeHTML(service.name)}</h3>
+        <p>${escapeHTML(service.description || 'Professional dental care for your smile.')}</p>
+        ${service.price != null ? `<div class="tag">₹${escapeHTML(service.price)}</div>` : ''}
+      </article>
+    `).join('');
+
+  } catch (error) {
+    console.error(error);
+    container.innerHTML = '<div class="empty-message">Services could not be loaded. Please try again later.</div>';
+  }
+}
+
+async function loadDentists() {
+  const container = document.getElementById('dentistCards');
+
+  try {
+    const response = await fetch('/api/dentists');
+    if (!response.ok) throw new Error('Unable to load dentists');
+
+    const data = await response.json();
+    const dentists = getList(data);
+
+    if (!dentists.length) {
+      container.innerHTML = '<div class="empty-message">No dentists available right now.</div>';
+      return;
+    }
+
+    container.innerHTML = dentists.map(dentist => `
+      <article class="card dentist-card">
+        <div class="doctor-icon">👩‍⚕️</div>
+        <h3>${escapeHTML(dentist.name)}</h3>
+        <p>${escapeHTML(dentist.specialization || 'Dental Professional')}</p>
+        ${dentist.experience != null ? `<div class="tag">${escapeHTML(dentist.experience)} years experience</div>` : ''}
+      </article>
+    `).join('');
+
+  } catch (error) {
+    console.error(error);
+    container.innerHTML = '<div class="empty-message">Dentist information could not be loaded.</div>';
+  }
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold:0.12 });
+
+document.querySelectorAll('.reveal').forEach(section => observer.observe(section));
+
+loadServices();
+loadDentists();
+</script>
+
+</body>
+</html>
